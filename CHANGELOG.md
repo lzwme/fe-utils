@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.10.1](https://github.com/lzwme/fe-utils/compare/v1.10.0...v1.10.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* 修复 cookie 原型污染、重定向限制与下载校验等问题 ([e89b4be](https://github.com/lzwme/fe-utils/commit/e89b4bebf3a50ccf8abbc4013c5d222894802bf7))
+* 修复 retry 抛出 undefined、AES 密钥弱随机、cookie expires 与 WorkerPool 线程数等问题 ([eb8d0e7](https://github.com/lzwme/fe-utils/commit/eb8d0e70a5ec35b1d3451d3c52a7e52ae8d43bae))
+* 修复代码审查发现的递归溢出、重定向与下载等问题 ([bd89b28](https://github.com/lzwme/fe-utils/commit/bd89b280ff5f809eb0840d3b05d627a0f1c0bd1c))
+* 修复构建错误并对齐工具链至 TypeScript 6 ([3571b49](https://github.com/lzwme/fe-utils/commit/3571b49881221d86239dbc67843475d0208170f7))
+* **download:** 分段下载失败不再空指针，单流下载错误与取消正确结束 ([cb97db0](https://github.com/lzwme/fe-utils/commit/cb97db02d98f37693997c22d3c99c03ba94aafa6))
+* **LiteStorage:** reload 以磁盘数据为准，修复 removeItem 空指针与保存挂起 ([1e98c8c](https://github.com/lzwme/fe-utils/commit/1e98c8c95357a9c390e8fdf8dd1841b96d84e23a))
+* **request:** GET 请求不再携带 body，修正相对 URL 与重定向解析 ([5fb0cc0](https://github.com/lzwme/fe-utils/commit/5fb0cc0f72e537e6e3638ef9a689ab980b66afb1))
+
 ## [1.10.0](https://github.com/lzwme/fe-utils/compare/v1.9.2...v1.10.0) (2025-12-16)
 
 
