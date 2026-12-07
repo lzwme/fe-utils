@@ -38,6 +38,8 @@ export function getRandomUA(keyword = '') {
   return ua[Math.floor(Math.random() * ua.length)];
 }
 
+const MAX_REDIRECT_COUNT = 10;
+
 export class ReqBase {
   protected headers: OutgoingHttpHeaders = {
     pragma: 'no-cache',
@@ -108,7 +110,7 @@ export class ReqBase {
   getCookie(isString?: true): string;
   getCookie(isString: false): Record<string, string>;
   getCookie(isString = true) {
-    const ck = this.headers.cookie! as string;
+    const ck = (this.headers.cookie as string) || '';
     return isString ? ck : cookieParse(ck);
   }
 }
@@ -122,7 +124,13 @@ export class ReqFetch extends ReqBase {
   constructor(cookie?: string | (Omit<ReqConfig, 'reqOptions'> & { reqOptions?: ReqOptions }), headers?: OutgoingHttpHeaders) {
     super(cookie, headers);
   }
-  async req(url: string | URL, parameters?: AnyObject, options: ReqOptions = {}, autoRedirect = true): Promise<Response> {
+  async req(
+    url: string | URL,
+    parameters?: AnyObject,
+    options: ReqOptions = {},
+    autoRedirect = true,
+    _redirectCount = 0
+  ): Promise<Response> {
     url = this.formatUrl(url);
     const method = String(options.method || 'GET').toUpperCase();
     if (method === 'GET' && parameters) url = urlFormat(url.toString(), parameters);
@@ -138,6 +146,9 @@ export class ReqFetch extends ReqBase {
     const r = await fetch(url, options as never);
 
     if (r.status >= 300 && r.status < 400 && autoRedirect && r.headers.get('location')) {
+      if (_redirectCount >= MAX_REDIRECT_COUNT) {
+        throw new Error(`重定向次数过多（超过 ${MAX_REDIRECT_COUNT} 次）`);
+      }
       // 相对 location 需基于当前 url 解析为绝对地址
       const rurl = new URL(r.headers.get('location')!, url);
       const headers: OutgoingHttpHeaders = { ...(options.headers as OutgoingHttpHeaders) };
@@ -151,7 +162,13 @@ export class ReqFetch extends ReqBase {
       }
       // Location 已是完整 URL，GET/HEAD 不再重复拼接 parameters
       const method = String(options.method || 'GET').toUpperCase();
-      return this.req(rurl, method === 'GET' || method === 'HEAD' ? undefined : parameters, { ...options, headers }, true);
+      return this.req(
+        rurl,
+        method === 'GET' || method === 'HEAD' ? undefined : parameters,
+        { ...options, headers },
+        true,
+        _redirectCount + 1
+      );
     }
 
     return r;

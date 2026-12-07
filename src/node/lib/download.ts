@@ -86,7 +86,19 @@ export async function download(options: DownloadOptions): Promise<DownloadResult
   if (typeof options === 'string') options = { url: options };
   const request = new Request('', options.requestOptions?.headers as OutgoingHttpHeaders);
   const { req, res } = await request.req(options.url, options.params, { ...options.requestOptions, method: 'HEAD' });
+  const headStatus = res.statusCode ?? 0;
   res.destroy();
+
+  // 非 2xx 响应不能当作成功下载，避免把错误页写入目标文件
+  if (headStatus < 200 || headStatus > 299) {
+    return {
+      filepath: resolve(options.filepath || basename(req.path.split('?')[0])),
+      size: Number(res.headers['content-length']) || 0,
+      isExist: false,
+      errmsg: `下载失败: HTTP ${headStatus}`,
+    };
+  }
+
   if (!options.filepath) {
     options.filepath = parseContentDispositionFilename(res.headers['content-disposition']) || basename(req.path.split('?')[0]);
   }
@@ -136,7 +148,7 @@ export async function download(options: DownloadOptions): Promise<DownloadResult
     }
   }
 
-  if (!fs.existsSync(dirname(filepath))) fs.mkdirSync(dirname(filepath));
+  if (!fs.existsSync(dirname(filepath))) fs.mkdirSync(dirname(filepath), { recursive: true });
 
   if (isSupportRange && contentLength > segmentSize * 2) {
     const segments = Math.ceil(contentLength / segmentSize);
@@ -204,8 +216,21 @@ export async function download(options: DownloadOptions): Promise<DownloadResult
       if (fs.existsSync(filepath)) fs.rmSync(filepath, { force: true });
       throw error;
     }
+
+    if (fs.existsSync(filepath)) result.size = fs.statSync(filepath).size;
   } else {
     const { res } = await request.req(options.url, options.params, options.requestOptions);
+
+    // 实际 GET 的状态可能不同于 HEAD（例如鉴权后 403），写盘前必须再次校验
+    const getStatus = res.statusCode ?? 0;
+    if (getStatus < 200 || getStatus > 299) {
+      res.destroy();
+      return {
+        ...result,
+        errmsg: `下载失败: HTTP ${getStatus}`,
+      };
+    }
+
     const chunks: Buffer[] = [];
     contentLength = Number(res.headers['content-length']) || 0;
     await new Promise<void>(rs => {

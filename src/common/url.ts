@@ -42,7 +42,7 @@ export function toQueryString(params: Record<string, unknown>) {
     for (let [key, value] of Object.entries(params)) {
       if (value == null) value = '';
       else if (typeof value !== 'string') value = JSON.stringify(value);
-      list.push(`${key}=${encodeURIComponent(value as string)}`);
+      list.push(`${encodeURIComponent(key)}=${encodeURIComponent(value as string)}`);
     }
   }
 

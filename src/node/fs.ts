@@ -46,6 +46,11 @@ export function clearEmptyDir(dir: string) {
   }
 
   files.forEach(file => clearEmptyDir(resolve(dir, file)));
+
+  // 子目录清理后，父目录可能也变成空目录，需要再检查一次
+  if (fs.existsSync(dir) && fs.readdirSync(dir).length === 0) {
+    fs.rmSync(dir, { recursive: true });
+  }
 }
 
 /**

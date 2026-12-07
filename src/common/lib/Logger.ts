@@ -94,7 +94,8 @@ export class Logger {
     this.tag = tag.startsWith('[') ? tag : `[${tag}]`;
 
     if (!options.levelType || !(options.levelType in LogLevel)) {
-      if (process.env.FE_LOG_LEVEL) options.levelType = process.env.FE_LOG_LEVEL as LogLevelType;
+      const envLogLevel = typeof process !== 'undefined' ? process.env?.FE_LOG_LEVEL : void 0;
+      if (envLogLevel) options.levelType = envLogLevel as LogLevelType;
     }
 
     this.updateOptions(options);

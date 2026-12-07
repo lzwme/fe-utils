@@ -9,7 +9,8 @@
 import { objectFilterByKeys } from './objects';
 
 export function cookieParse(cookie = '', filterNilValue = false) {
-  const obj: Record<string, string> = {};
+  // 使用 null 原型对象：避免 __proto__ 等键被原型 setter 吞掉
+  const obj: Record<string, string> = Object.create(null);
   if (!cookie && typeof document !== 'undefined') cookie = document.cookie;
 
   if (typeof cookie === 'string' && cookie.length > 0) {
@@ -39,7 +40,7 @@ export function cookieStringfiy(
 ) {
   const obj = objectFilterByKeys(cookieObj, options);
   return Object.entries(obj)
-    .map(([key, value]) => `${key}=${value ? encodeURIComponent(value) : ''}`)
+    .map(([key, value]) => `${key}=${value == null ? '' : encodeURIComponent(value)}`)
     .join('; ');
 }
 
