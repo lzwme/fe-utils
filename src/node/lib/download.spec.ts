@@ -73,6 +73,38 @@ describe('node/lib/download', () => {
     }
   });
 
+  it('does not start when an AbortSignal is already aborted', async () => {
+    const filepath = tempPath('aborted-before');
+    const controller = new AbortController();
+    controller.abort();
+    try {
+      const result = await download({ url: `http://127.0.0.1:${port}/normal`, filepath, signal: controller.signal });
+      expect(result.errmsg).toBe('用户取消下载');
+      expect(fs.existsSync(filepath)).toBe(false);
+    } finally {
+      if (fs.existsSync(filepath)) fs.rmSync(filepath, { force: true });
+    }
+  });
+
+  it('stops and writes nothing when an AbortSignal aborts during download', async () => {
+    const filepath = tempPath('abort-progress');
+    const controller = new AbortController();
+    try {
+      const result = await download({
+        url: `http://127.0.0.1:${port}/cancel`,
+        filepath,
+        signal: controller.signal,
+        onProgress: () => {
+          controller.abort();
+        },
+      });
+      expect(result.errmsg).toBe('用户取消下载');
+      expect(fs.existsSync(filepath)).toBe(false);
+    } finally {
+      if (fs.existsSync(filepath)) fs.rmSync(filepath, { force: true });
+    }
+  });
+
   it('writes a complete file on a normal single-stream download', async () => {
     const filepath = tempPath('normal');
     try {
