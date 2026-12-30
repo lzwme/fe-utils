@@ -1,11 +1,63 @@
+import { exec } from 'node:child_process';
 import type { MockedFunction } from 'vitest';
 import { execFilePromisfy, execSync } from './exec';
-import { tryKillProcess } from './ps';
+import { listProcesses, tryKillProcess } from './ps';
 
+vi.mock('node:child_process', async importOriginal => {
+  const actual = await importOriginal<typeof import('node:child_process')>();
+  return { ...actual, exec: vi.fn() };
+});
 vi.mock('./exec');
 
-describe('node/ps tryKillProcess', () => {
-  afterEach(() => vi.resetAllMocks());
+const originalPlatform = Object.getOwnPropertyDescriptor(process, 'platform');
+
+describe('node/ps', () => {
+  afterEach(() => {
+    if (originalPlatform) Object.defineProperty(process, 'platform', originalPlatform);
+    vi.resetAllMocks();
+  });
+
+  it('parses Windows process list via PowerShell', async () => {
+    Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
+    const ef = execFilePromisfy as MockedFunction<any>;
+    ef.mockResolvedValue({
+      error: null,
+      code: 0,
+      stderr: '',
+      stdout: JSON.stringify([
+        {
+          ProcessId: 10,
+          ParentProcessId: 1,
+          Name: 'node.exe',
+          CommandLine: '"\\\\?\\C:\\app\\node.exe" app.js',
+          WorkingSetSize: 1024,
+          Load: 3.5,
+        },
+        { ProcessId: 11, ParentProcessId: 10, Name: 'child.exe', CommandLine: 'child.exe --type=renderer', WorkingSetSize: 512, Load: 1.2 },
+      ]),
+    });
+
+    const root = await listProcesses(10);
+    expect(root.pid).toBe(10);
+    expect(root.cmd).toBe('"C:\\app\\node.exe" app.js');
+    expect(root.load).toBe(3.5);
+    expect(root.mem).toBe(1024);
+    expect(root.children?.map(c => c.pid)).toEqual([11]);
+    expect(root.children?.[0].name).toBe('window');
+  });
+
+  it('builds process tree from ps output on unix', async () => {
+    Object.defineProperty(process, 'platform', { value: 'linux', configurable: true });
+    const e = exec as MockedFunction<any>;
+    e.mockImplementation((cmd: string, _opts: any, cb: any) => {
+      if (cmd === 'which ps') return cb(null, '/bin/ps\n', '');
+      return cb(null, ' 10  1  0.5  1.0 /usr/bin/node app.js\n 11 10  0.2  0.5 node child.js\n', '');
+    });
+
+    const root = await listProcesses(10);
+    expect(root.pid).toBe(10);
+    expect(root.children?.map(c => c.pid)).toEqual([11]);
+  });
 
   it('rejects unsafe name', async () => {
     const ef = execFilePromisfy as MockedFunction<typeof execFilePromisfy>;

@@ -63,13 +63,13 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.12",
     "@iarna/toml": "^2.2.5",
     "@lzwme/fed-lint-helper": "^2.6.6",
     "@types/micromatch": "^4.0.10",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.1",
-    "compressing": "^2.1.5",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "compressing": "^2.1.6",
     "husky": "^9.1.7",
     "json5": "^2.2.3",
     "micromatch": "^4.0.8",
@@ -77,20 +77,15 @@
     "standard-version": "^9.5.0",
     "ts-node": "^10.9.2",
     "typedoc": "^0.28.20",
-    "typescript": "^6.0.3",
-    "vitest": "^5.1.1",
-    "windows-process-tree": "^0.4.0"
+    "typescript": "^6",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@iarna/toml": "^2.2.5",
-    "compressing": "^2.0.0",
-    "windows-process-tree": "^0.4.0"
+    "compressing": "^2.0.0"
   },
   "peerDependenciesMeta": {
     "compressing": {
-      "optional": true
-    },
-    "windows-process-tree": {
       "optional": true
     },
     "@iarna/toml": {
