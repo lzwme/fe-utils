@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.11.0](https://github.com/lzwme/fe-utils/compare/v1.10.1...v1.11.0) (2026-12-30)
+
+
+### Features
+
+* download 支持传入 AbortSignal 主动中断下载 ([bba053b](https://github.com/lzwme/fe-utils/commit/bba053b4bb037437176214df9772ccbe7115d42e))
+
+
+### Bug Fixes
+
+* **NLogger:** 防止日志目录不可写导致进程崩溃并支持动态关闭落盘 ([b2e46ee](https://github.com/lzwme/fe-utils/commit/b2e46eee2f0feece5d8090621c5fbc4769f768ff))
+
 ### [1.10.1](https://github.com/lzwme/fe-utils/compare/v1.10.0...v1.10.1) (2026-12-07)
 
 
