@@ -13,19 +13,32 @@ import { color } from 'console-log-colors';
 import { Logger, type LoggerOptions } from '../../common/lib/Logger';
 import { fs } from '../fs-system';
 
-const fsStreamCache: { [logPath: string]: WriteStream } = {};
-
 /** 用于 Node.js 中的 logger 模块 */
 export class NLogger extends Logger {
   private logDate = '';
+  private logFsStream: WriteStream | null = null;
   public static map: { [tag: string]: NLogger } = {};
 
   constructor(tag: string, options: LoggerOptions = {}) {
     if (!options.color) options.color = color;
     super(tag, options);
   }
+  private closeStream(immediately = false) {
+    const stream = this.logFsStream;
+    this.logFsStream = null;
+    if (stream) {
+      if (immediately) stream.destroy();
+      else stream.close();
+    }
+  }
   public override setLogDir(logDir: string) {
-    if (!logDir || !fs?.createWriteStream) return;
+    if (!logDir || !fs?.createWriteStream) {
+      this.closeStream();
+      this.logDir = '';
+      this.logPath = '';
+      this.logDate = '';
+      return;
+    }
 
     let logPath = logDir;
 
@@ -39,11 +52,7 @@ export class NLogger extends Logger {
 
     if (logPath === this.logPath) return;
 
-    const logFsStream = fsStreamCache[this.logPath];
-    if (logFsStream) {
-      logFsStream.close();
-      delete fsStreamCache[this.logPath];
-    }
+    this.closeStream();
 
     this.logDir = logDir;
     this.logPath = logPath;
@@ -77,7 +86,11 @@ export class NLogger extends Logger {
         }
       }
     };
-    cleanDir(logDir);
+    try {
+      cleanDir(logDir);
+    } catch (error) {
+      console.warn('[NLogger] cleanup log failed:', (error as Error).message);
+    }
 
     if (count > 0) this.info(`log cleanup:`, count);
 
@@ -92,15 +105,28 @@ export class NLogger extends Logger {
     // 检测日志文件路径是否需要更新
     if (this.logDate && this.logDate !== new Date().toISOString().slice(0, 10).replace(/\D/g, '')) {
       this.setLogDir(this.logDir);
+      if (!this.logPath) return;
     }
 
-    let logFsStream = fsStreamCache[this.logPath];
-    if (!logFsStream || logFsStream.destroyed) {
-      if (!fs.existsSync(this.logDir)) fs.mkdirSync(this.logDir, { recursive: true });
-      logFsStream = fs.createWriteStream(this.logPath, { encoding: 'utf8', flags: 'a' });
-      fsStreamCache[this.logPath] = logFsStream;
+    const logPath = this.logPath;
+    try {
+      if (!this.logFsStream || this.logFsStream.destroyed) {
+        if (!fs.existsSync(this.logDir)) fs.mkdirSync(this.logDir, { recursive: true });
+        const stream = fs.createWriteStream(logPath, { encoding: 'utf8', flags: 'a' });
+        stream.on('error', error => {
+          if (this.logFsStream === stream) this.logFsStream = null;
+          stream.destroy();
+          if (this.logPath === logPath) this.logPath = '';
+          console.warn('[NLogger] write log file failed:', error.message);
+        });
+        this.logFsStream = stream;
+      }
+      this.logFsStream.write(msg.replace(/\u001B\[\d+m/g, ''), 'utf8');
+    } catch (error) {
+      this.closeStream(true);
+      this.logPath = '';
+      console.warn('[NLogger] write log file failed:', (error as Error).message);
     }
-    logFsStream.write(msg.replace(/\u001B\[\d+m/g, ''), 'utf8');
   }
   public logInline(msg: string, start = 0) {
     cursorTo(process.stdout as never, start);
