@@ -13,7 +13,7 @@
 <h1>Interface FilePathFilterOptions</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">FilePathFilterOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#exclude">exclude</a><span class="tsd-signature-symbol">?:</span> <a href="../types/index.FilterPattern.html" class="tsd-signature-type tsd-kind-type-alias">FilterPattern</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#extensions">extensions</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#globmatcher">globMatcher</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">pathId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">ruleIdNormalized</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">ruleId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#include">include</a><span class="tsd-signature-symbol">?:</span> <a href="../types/index.FilterPattern.html" class="tsd-signature-type tsd-kind-type-alias">FilterPattern</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#resolve">resolve</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">false</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/eb974aa85b9d028b5854adc8f228ed8528b59b1c/src/node/createFilePathFilter.ts#L33">src/node/createFilePathFilter.ts:33</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/7d96af1a177d9bb37e74a2697b6595a198719b7e/src/node/createFilePathFilter.ts#L33">src/node/createFilePathFilter.ts:33</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -36,12 +36,12 @@
 <div class="tsd-comment tsd-typography"><p>A pattern, or array of patterns, which specify the files should ignore.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/eb974aa85b9d028b5854adc8f228ed8528b59b1c/src/node/createFilePathFilter.ts#L37">src/node/createFilePathFilter.ts:37</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/7d96af1a177d9bb37e74a2697b6595a198719b7e/src/node/createFilePathFilter.ts#L37">src/node/createFilePathFilter.ts:37</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="extensions"><code class="tsd-tag">Optional</code><span>extensions</span><a href="#extensions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">extensions</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/eb974aa85b9d028b5854adc8f228ed8528b59b1c/src/node/createFilePathFilter.ts#L38">src/node/createFilePathFilter.ts:38</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/7d96af1a177d9bb37e74a2697b6595a198719b7e/src/node/createFilePathFilter.ts#L38">src/node/createFilePathFilter.ts:38</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="globmatcher"><code class="tsd-tag">Optional</code><span>glob<wbr/>Matcher</span><a href="#globmatcher" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">globMatcher</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">pathId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">ruleIdNormalized</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">ruleId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">boolean</span></div>
@@ -56,21 +56,21 @@
 
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/eb974aa85b9d028b5854adc8f228ed8528b59b1c/src/node/createFilePathFilter.ts#L58">src/node/createFilePathFilter.ts:58</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/7d96af1a177d9bb37e74a2697b6595a198719b7e/src/node/createFilePathFilter.ts#L58">src/node/createFilePathFilter.ts:58</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="include"><code class="tsd-tag">Optional</code><span>include</span><a href="#include" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">include</span><span class="tsd-signature-symbol">?:</span> <a href="../types/index.FilterPattern.html" class="tsd-signature-type tsd-kind-type-alias">FilterPattern</a></div>
 <div class="tsd-comment tsd-typography"><p>A pattern, or array of patterns, which specify the files should operate on.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/eb974aa85b9d028b5854adc8f228ed8528b59b1c/src/node/createFilePathFilter.ts#L35">src/node/createFilePathFilter.ts:35</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/7d96af1a177d9bb37e74a2697b6595a198719b7e/src/node/createFilePathFilter.ts#L35">src/node/createFilePathFilter.ts:35</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resolve"><code class="tsd-tag">Optional</code><span>resolve</span><a href="#resolve" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">resolve</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">false</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
 <div class="tsd-comment tsd-typography"><p>resolve with base path for options.include and options.exclude</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/eb974aa85b9d028b5854adc8f228ed8528b59b1c/src/node/createFilePathFilter.ts#L60">src/node/createFilePathFilter.ts:60</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/lzwme/fe-utils/blob/7d96af1a177d9bb37e74a2697b6595a198719b7e/src/node/createFilePathFilter.ts#L60">src/node/createFilePathFilter.ts:60</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
